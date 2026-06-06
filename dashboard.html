@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="Manage your Velra Herbal profile, address book, and order history. Access official tax invoices and track order processing states.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Premium Dashboard Styles extending the brand guidelines */
+    :root {
+      --dashboard-bg: #FCFAF6;
+      --card-bg: #FFFFFF;
+      --border-color: #E8DED1;
+    }
+
+    body {
+      background-color: var(--dashboard-bg);
+    }
+
+    .dashboard-hero {
+      background-color: var(--natural-beige);
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--light-earth);
+      margin-bottom: 3rem;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      margin-bottom: 6rem;
+    }
+
+    @media (max-width: 991px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* Dashboard Sidebar Menu */
+    .db-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .db-nav-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: var(--transition-snap);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-left: 3px solid transparent;
+    }
+
+    .db-nav-btn:hover {
+      color: var(--forest-green);
+      background-color: rgba(11, 43, 27, 0.03);
+    }
+
+    .db-nav-btn.active {
+      color: var(--forest-green);
+      background-color: rgba(11, 43, 27, 0.05);
+      border-left-color: var(--soft-gold);
+    }
+
+    .db-logout-btn {
+      margin-top: 1.5rem;
+      color: #A34E36;
+    }
+    .db-logout-btn:hover {
+      background-color: #F8ECE9;
+      color: #A34E36;
+    }
+
+    /* Main Dashboard Cards */
+    .db-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .db-card h2 {
+      font-family: var(--font-heading);
+      color: var(--forest-green);
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      border-bottom: 1.5px solid var(--light-earth);
+      padding-bottom: 0.75rem;
+    }
+
+    .db-panel {
+      display: none;
+    }
+
+    .db-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Layouts */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--forest-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--light-earth);
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      background-color: var(--cream-white);
+      transition: var(--transition-snap);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--forest-green);
+      background-color: #FFFFFF;
+    }
+
+    /* Address Cards Grid */
+    .address-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .address-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.5rem;
+      position: relative;
+      background-color: #FFFFFF;
+      transition: var(--transition-snap);
+    }
+
+    .address-card.default {
+      border-color: var(--forest-green);
+      background-color: rgba(11, 43, 27, 0.01);
+    }
+
+    .address-card .default-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--forest-green);
+      color: var(--cream-white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .address-card h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      padding-right: 4.5rem;
+    }
+
+    .address-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.25rem;
+    }
+
+    .address-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      border-top: 1px solid var(--light-earth);
+      padding-top: 1rem;
+    }
+
+    .addr-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition-snap);
+    }
+    .addr-btn:hover {
+      color: var(--forest-green);
+    }
+    .addr-btn-delete {
+      color: #A34E36;
+    }
+    .addr-btn-delete:hover {
+      color: #D32F2F;
+    }
+
+    /* Order History Table */
+    .order-table-wrapper {
+      overflow-x: auto;
+    }
+
+    table.order-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    table.order-table th, table.order-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--light-earth);
+    }
+
+    table.order-table th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--forest-green);
+      background-color: rgba(11, 43, 27, 0.02);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
+
+    table.order-table tbody tr:hover {
+      background-color: rgba(11, 43, 27, 0.01);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 20px;
+    }
+    .status-badge.processing { background-color: #E3F2FD; color: #1E88E5; }
+    .status-badge.packed     { background-color: #E8F5E9; color: #43A047; }
+    .status-badge.shipped    { background-color: #FFF8E1; color: #F57F17; }
+    .status-badge.delivered  { background-color: #E8F5E9; color: var(--forest-green); }
+    .status-badge.cancelled  { background-color: #FFEBEE; color: #C62828; }
+    .status-badge.returned   { background-color: #ECEFF1; color: #37474F; }
+
+    /* Modal dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(11, 43, 27, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: var(--cream-white);
+      border: 1px solid var(--soft-gold);
+      border-radius: 8px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Dashboard Hero Area -->
+  <section class="dashboard-hero">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="section-subtitle">Customer Portal</span>
+        <h1 class="section-title" style="margin-bottom: 0.5rem;" id="greeting-title">Hello, Account</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Manage order invoices, address destinations, and profile details.</p>
+      </div>
+      <div style="background-color: var(--white); border: 1px solid var(--light-earth); padding: 0.75rem 1.25rem; font-size: 0.85rem; border-radius: 4px;">
+        🔒 Session State: <span style="font-weight: 700; color: var(--forest-green);">AUTHENTICATED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Main Layout -->
+  <main class="container">
+    <div class="dashboard-layout">
+      
+      <!-- Left Sidebar Nav -->
+      <aside class="db-sidebar">
+        <button class="db-nav-btn active" id="db-btn-orders" onclick="switchDbPanel('orders')">
+          <span>🛍️</span> Order History
+        </button>
+        <button class="db-nav-btn" id="db-btn-addresses" onclick="switchDbPanel('addresses')">
+          <span>📍</span> Address Book
+        </button>
+        <button class="db-nav-btn" id="db-btn-profile" onclick="switchDbPanel('profile')">
+          <span>👤</span> Account Settings
+        </button>
+        <button class="db-nav-btn db-logout-btn" onclick="logoutCustomer()">
+          <span>🚪</span> Logout Session
+        </button>
+      </aside>
+
+      <!-- Right Main Content Panel -->
+      <section class="db-main-content">
+        
+        <!-- PANEL 1: ORDER HISTORY -->
+        <div id="db-panel-orders" class="db-panel active">
+          <div class="db-card">
+            <h2>Your Purchase Records</h2>
+            <div id="orders-loader" style="text-align: center; padding: 3rem 0; color: var(--text-muted);">
+              ⏳ Loading order history...
+            </div>
+            <div class="order-table-wrapper" id="orders-table-wrapper" style="display: none;">
+              <table class="order-table" id="customer-orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Invoice No</th>
+                    <th>Date</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Hydrated dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div id="orders-empty-state" style="display: none; text-align: center; padding: 4rem 0;">
+              <p style="font-size: 1.8rem; margin-bottom: 0.5rem;">🛍️</p>
+              <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: var(--forest-green);">No Orders Placed Yet</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 2rem;">Explore our premium curation of skincare and haircare packs.</p>
+              <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: ADDRESS BOOK -->
+        <div id="db-panel-addresses" class="db-panel">
+          <div class="db-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--light-earth); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+              <h2 style="border: none; margin: 0; padding: 0;">Saved Addresses</h2>
+              <button class="btn btn-primary" onclick="openAddressModal()" style="padding: 0.6rem 1.25rem; font-size: 0.72rem; letter-spacing: 1px;">+ Add Address</button>
+            </div>
+            
+            <div id="addresses-loader" style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+              ⏳ Loading address book...
+            </div>
+            
+            <div class="address-grid" id="customer-address-grid" style="display: none;">
+              <!-- Hydrated dynamically -->
+            </div>
+            
+            <div id="addresses-empty-state" style="display: none; text-align: center; padding: 3rem 0; color: var(--text-muted);">
+              💡 You have no saved shipping destinations. Add one to accelerate your checkout process.
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: ACCOUNT PROFILE SETTINGS -->
+        <div id="db-panel-profile" class="db-panel">
+          <div class="db-card">
+            <h2>Account Profile Details</h2>
+            <form id="profile-update-form" onsubmit="submitProfileUpdate(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Full Name *</label>
+                  <input type="text" id="prof-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-email">Email Address (Read-Only)</label>
+                  <input type="email" id="prof-email" class="form-input" readonly style="background-color: var(--natural-beige); opacity: 0.8;">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="prof-phone">Phone Number</label>
+                  <input type="tel" id="prof-phone" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-state">State / Region</label>
+                  <input type="text" id="prof-state" class="form-input" placeholder="e.g. Tamil Nadu">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-address">Default Delivery Street Address</label>
+                <textarea id="prof-address" class="form-input" style="height: 80px; resize: none;"></textarea>
+              </div>
+
+              <div style="margin-top: 1.5rem; text-align: right;">
+                <button type="submit" class="btn btn-primary" id="btn-profile-submit" style="padding: 0.8rem 2rem; font-size: 0.75rem;">Save Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="db-card" style="margin-top: 2rem;">
+            <h2>Change Password</h2>
+            <form id="change-password-form" onsubmit="submitChangePassword(event)">
+              <div id="pwd-status-box" class="status-alert" style="display:none; padding:1rem; border-radius:4px; font-size:0.85rem; margin-bottom:1.5rem; text-align:left; line-height:1.5;"></div>
+              
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pwd-current">Current Password *</label>
+                  <input type="password" id="pwd-current" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pwd-new">New Password *</label>
+                  <input type="password" id="pwd-new" class="form-input" required minlength="6">
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="pwd-confirm">Confirm New Password *</label>
+                <input type="password" id="pwd-confirm" class="form-input" required minlength="6">
+              </div>
+
+              <div style="margin-top: 1.5rem; text-align: right;">
+                <button type="submit" class="btn btn-primary" id="btn-password-submit" style="padding: 0.8rem 2rem; font-size: 0.75rem;">Change Password</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Add/Edit Address Modal Dialog -->
+  <div class="modal-overlay" id="address-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeAddressModal()">✕</button>
+      <h3 style="font-family: var(--font-heading); color: var(--forest-green); margin-bottom: 1.5rem; font-size: 1.3rem;" id="address-modal-title">Add New Address</h3>
+      
+      <form id="address-crud-form" onsubmit="submitAddressCrud(event)">
+        <input type="hidden" id="addr-id">
+        
+        <div class="form-group">
+          <label class="form-label" for="addr-name">Receiver Full Name *</label>
+          <input type="text" id="addr-name" class="form-input" required placeholder="Rahul Sharma">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="addr-phone">Contact Phone Number *</label>
+          <input type="tel" id="addr-phone" class="form-input" required placeholder="+91 XXXXX XXXXX">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="addr-line">Street Address *</label>
+          <input type="text" id="addr-line" class="form-input" required placeholder="House/Flat No, Street Name, Landmark">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="addr-city">City / Town *</label>
+            <input type="text" id="addr-city" class="form-input" required placeholder="Chennai">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addr-state">State *</label>
+            <input type="text" id="addr-state" class="form-input" required placeholder="Tamil Nadu">
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="addr-pin">ZIP / PIN Code *</label>
+            <input type="text" id="addr-pin" class="form-input" required placeholder="600001" pattern="[0-9]{6}">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; padding-top: 1.8rem;">
+            <input type="checkbox" id="addr-default" style="width: 18px; height: 18px; cursor: pointer;">
+            <label for="addr-default" style="font-size: 0.8rem; font-weight: 600; cursor: pointer; margin: 0;">Set as Default Address</label>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; border-top: 1.5px solid var(--light-earth); padding-top: 1.25rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeAddressModal()" style="padding: 0.6rem 1.2rem; font-size: 0.72rem;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.72rem;">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+  <script>
+    var API_BASE_URL = window.API_BASE_URL || "http://localhost:5000";
+
+    // Verify that the customer token is set on load
+    const customerToken = localStorage.getItem("velra_customer_token");
+    if (!customerToken) {
+      window.location.href = "login.html";
+    }
+
+    // Dynamic panels switching
+    function switchDbPanel(panelId) {
+      document.querySelectorAll(".db-nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".db-panel").forEach(p => p.classList.remove("active"));
+      
+      const targetBtn = document.getElementById(`db-btn-${panelId}`);
+      const targetPanel = document.getElementById(`db-panel-${panelId}`);
+      
+      if (targetBtn) targetBtn.classList.add("active");
+      if (targetPanel) targetPanel.classList.add("active");
+
+      if (panelId === 'orders') loadOrderHistory();
+      if (panelId === 'addresses') loadAddressBook();
+      if (panelId === 'profile') loadUserProfile();
+    }
+
+    // Attempt to refresh access token using stored refresh token
+    async function attemptTokenRefresh() {
+      const refreshToken = localStorage.getItem("velra_customer_refresh_token");
+      if (!refreshToken) return null;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/customers/auth/refresh`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refreshToken })
+        });
+        const result = await res.json();
+        if (result.status === "success" && result.data && result.data.accessToken) {
+          localStorage.setItem("velra_customer_token", result.data.accessToken);
+          return result.data.accessToken;
+        }
+      } catch (err) {
+        console.error("Token refresh failed:", err);
+      }
+      return null;
+    }
+
+    // Helper fetch with Bearer token authentication and automatic token refresh
+    async function customerFetch(endpoint, options = {}, retryOnRefresh = true) {
+      const token = localStorage.getItem("velra_customer_token");
+      if (!token) {
+        logoutCustomer();
+        return null;
+      }
+
+      const defaultHeaders = {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      };
+      options.headers = { ...defaultHeaders, ...options.headers };
+
+      try {
+        const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+        if (response.status === 401 && retryOnRefresh) {
+          // Token likely expired — attempt silent refresh once
+          const newToken = await attemptTokenRefresh();
+          if (newToken) {
+            options.headers["Authorization"] = `Bearer ${newToken}`;
+            const retryResponse = await fetch(`${API_BASE_URL}${endpoint}`, options);
+            if (retryResponse.status === 401) {
+              logoutCustomer();
+              return null;
+            }
+            return await retryResponse.json();
+          } else {
+            logoutCustomer();
+            return null;
+          }
+        } else if (response.status === 401) {
+          logoutCustomer();
+          return null;
+        }
+        return await response.json();
+      } catch (err) {
+        console.error("customerFetch error:", err);
+        return null;
+      }
+    }
+
+    // --- DATA LOADERS ---
+
+    // Load Profile
+    async function loadUserProfile() {
+      const result = await customerFetch("/api/v1/customers/profile");
+      if (result && result.status === "success") {
+        const c = result.data;
+        const badge = c.is_verified 
+          ? `<span class="badge-verified" style="margin-left:1rem; font-size:0.75rem; vertical-align:middle; background:#E8F5E9; color:#2E7D32; border:1px solid #A5D6A7; padding:0.25rem 0.6rem; border-radius:50px; font-weight:600; font-family:var(--font-body);">Verified Account</span>`
+          : `<span class="badge-unverified" style="margin-left:1rem; font-size:0.75rem; vertical-align:middle; background:#FFF3E0; color:#EF6C00; border:1px solid #FFCC80; padding:0.25rem 0.6rem; border-radius:50px; font-weight:600; font-family:var(--font-body);">Unverified Account</span>`;
+        document.getElementById("greeting-title").innerHTML = `Hello, ${c.name.split(' ')[0]} ${badge}`;
+        document.getElementById("prof-name").value = c.name || "";
+        document.getElementById("prof-email").value = c.email || "";
+        document.getElementById("prof-phone").value = c.phone || "";
+        document.getElementById("prof-state").value = c.state || "";
+        document.getElementById("prof-address").value = c.address || "";
+      }
+    }
+
+    // Load Orders
+    async function loadOrderHistory() {
+      const loader = document.getElementById("orders-loader");
+      const wrapper = document.getElementById("orders-table-wrapper");
+      const emptyState = document.getElementById("orders-empty-state");
+
+      loader.style.display = "block";
+      wrapper.style.display = "none";
+      emptyState.style.display = "none";
+
+      const result = await customerFetch("/api/v1/customers/orders");
+      loader.style.display = "none";
+
+      if (result && result.status === "success" && result.data.length > 0) {
+        const tbody = document.querySelector("#customer-orders-table tbody");
+        tbody.innerHTML = "";
+        
+        result.data.forEach(order => {
+          const date = new Date(order.created_at).toLocaleDateString('en-IN', {
+            day: '2-digit', month: 'short', year: 'numeric'
+          });
+          const statusClass = (order.order_status || 'processing').toLowerCase();
+          
+          tbody.innerHTML += `
+            <tr>
+              <td style="font-family: monospace; font-weight:700;">${order.order_id}</td>
+              <td style="font-size:0.8rem; color:var(--text-muted);">${order.invoice_no || '–'}</td>
+              <td>${date}</td>
+              <td style="font-size:0.8rem; line-height:1.3;">
+                ${order.payment_method}<br>
+                <span style="font-size:0.75rem; color:${order.payment_status.includes('Paid') ? 'var(--forest-green)' : 'var(--soft-gold-dark)'}; font-weight:600;">${order.payment_status}</span>
+              </td>
+              <td><span class="status-badge ${statusClass}">${order.order_status}</span></td>
+              <td style="font-weight:700; color:var(--forest-green);">₹${order.total}</td>
+              <td>
+                <a href="invoice.html?orderId=${order.order_id}" class="addr-btn" style="text-decoration: underline;" target="_blank">View Invoice</a>
+              </td>
+            </tr>
+          `;
+        });
+        wrapper.style.display = "block";
+      } else {
+        emptyState.style.display = "block";
+      }
+    }
+
+    // Load Address Book
+    async function loadAddressBook() {
+      const loader = document.getElementById("addresses-loader");
+      const grid = document.getElementById("customer-address-grid");
+      const emptyState = document.getElementById("addresses-empty-state");
+
+      loader.style.display = "block";
+      grid.style.display = "none";
+      emptyState.style.display = "none";
+
+      const result = await customerFetch("/api/v1/customers/addresses");
+      loader.style.display = "none";
+
+      if (result && result.status === "success" && result.data.length > 0) {
+        grid.innerHTML = "";
+        result.data.forEach(addr => {
+          grid.innerHTML += `
+            <div class="address-card ${addr.is_default ? 'default' : ''}">
+              ${addr.is_default ? '<span class="default-badge">Default</span>' : ''}
+              <h3>${addr.name}</h3>
+              <p>📱 ${addr.phone}</p>
+              <p>📍 ${addr.address_line}</p>
+              <p>${addr.city}, ${addr.state} - ${addr.postal_code}</p>
+              
+              <div class="address-actions">
+                <span class="addr-btn" onclick="openAddressModal(${JSON.stringify(addr).replace(/"/g, '&quot;')})">✏️ Edit</span>
+                <span class="addr-btn addr-btn-delete" onclick="deleteAddress(${addr.id})">🗑️ Delete</span>
+                ${!addr.is_default ? `<span class="addr-btn" style="color:var(--forest-green);" onclick="setDefaultAddress(${addr.id})">⭐ Make Default</span>` : ''}
+              </div>
+            </div>
+          `;
+        });
+        grid.style.display = "grid";
+      } else {
+        emptyState.style.display = "block";
+      }
+    }
+
+    // --- FORM ACTIONS ---
+
+    // Submit Profile Update
+    async function submitProfileUpdate(event) {
+      event.preventDefault();
+      const name = document.getElementById("prof-name").value.trim();
+      const phone = document.getElementById("prof-phone").value.trim();
+      const state = document.getElementById("prof-state").value.trim();
+      const address = document.getElementById("prof-address").value.trim();
+      
+      const submitBtn = document.getElementById("btn-profile-submit");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+
+      const result = await customerFetch("/api/v1/customers/profile", {
+        method: "PUT",
+        body: JSON.stringify({ name, phone, state, address })
+      });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Save Changes";
+
+      if (result && result.status === "success") {
+        localStorage.setItem("velra_customer_name", name);
+        // Show storefront-style toast
+        if (typeof showToast === 'function') {
+          showToast("🌿 Account details updated successfully!");
+        } else {
+          alert("🌿 Profile updated successfully!");
+        }
+        loadUserProfile();
+      } else {
+        alert(result ? result.message : "Failed to update profile details.");
+      }
+    }
+
+    // Address Modal Controllers
+    function openAddressModal(addr = null) {
+      const modal = document.getElementById("address-modal");
+      const title = document.getElementById("address-modal-title");
+      const form = document.getElementById("address-crud-form");
+      
+      form.reset();
+      document.getElementById("addr-id").value = "";
+
+      if (addr) {
+        title.textContent = "Edit Delivery Destination";
+        document.getElementById("addr-id").value = addr.id;
+        document.getElementById("addr-name").value = addr.name;
+        document.getElementById("addr-phone").value = addr.phone;
+        document.getElementById("addr-line").value = addr.address_line;
+        document.getElementById("addr-city").value = addr.city;
+        document.getElementById("addr-state").value = addr.state;
+        document.getElementById("addr-pin").value = addr.postal_code;
+        document.getElementById("addr-default").checked = addr.is_default;
+      } else {
+        title.textContent = "Add New Destination";
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeAddressModal() {
+      document.getElementById("address-modal").style.display = "none";
+    }
+
+    // Create / Update address
+    async function submitAddressCrud(event) {
+      event.preventDefault();
+      const id = document.getElementById("addr-id").value;
+      const name = document.getElementById("addr-name").value.trim();
+      const phone = document.getElementById("addr-phone").value.trim();
+      const addressLine = document.getElementById("addr-line").value.trim();
+      const city = document.getElementById("addr-city").value.trim();
+      const state = document.getElementById("addr-state").value.trim();
+      const postalCode = document.getElementById("addr-pin").value.trim();
+      const isDefault = document.getElementById("addr-default").checked;
+
+      const payload = { name, phone, addressLine, city, state, postalCode, isDefault };
+      let result;
+
+      if (id) {
+        // Edit Address
+        result = await customerFetch(`/api/v1/customers/addresses/${id}`, {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        });
+      } else {
+        // Create Address
+        result = await customerFetch(`/api/v1/customers/addresses`, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      }
+
+      if (result && result.status === "success") {
+        closeAddressModal();
+        if (typeof showToast === 'function') {
+          showToast("🌿 Address list updated successfully.");
+        }
+        loadAddressBook();
+      } else {
+        alert(result ? result.message : "Failed to record address.");
+      }
+    }
+
+    // Set Default Address Shortcut
+    async function setDefaultAddress(id) {
+      const result = await customerFetch(`/api/v1/customers/addresses/${id}`, {
+        method: "PUT",
+        body: JSON.stringify({ isDefault: true })
+      });
+      if (result && result.status === "success") {
+        if (typeof showToast === 'function') showToast("⭐ Default destination set.");
+        loadAddressBook();
+      }
+    }
+
+    // Delete Address
+    async function deleteAddress(id) {
+      if (!confirm("Are you sure you want to permanently delete this address?")) return;
+      const result = await customerFetch(`/api/v1/customers/addresses/${id}`, {
+        method: "DELETE"
+      });
+      if (result && result.status === "success") {
+        if (typeof showToast === 'function') showToast("🗑️ Destination deleted.");
+        loadAddressBook();
+      }
+    }
+
+    // Change Password submit handler
+    async function submitChangePassword(event) {
+      event.preventDefault();
+      const currentPassword = document.getElementById("pwd-current").value;
+      const newPassword = document.getElementById("pwd-new").value;
+      const confirmPassword = document.getElementById("pwd-confirm").value;
+      const statusBox = document.getElementById("pwd-status-box");
+
+      statusBox.style.display = "none";
+
+      if (newPassword !== confirmPassword) {
+        statusBox.textContent = "New passwords do not match. Please verify your typing.";
+        statusBox.style.backgroundColor = "#fde8e8";
+        statusBox.style.borderLeft = "4px solid #e53e3e";
+        statusBox.style.color = "#9b2c2c";
+        statusBox.style.display = "block";
+        return;
+      }
+
+      const btn = document.getElementById("btn-password-submit");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        const result = await customerFetch("/api/v1/customers/profile/password", {
+          method: "PUT",
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+
+        if (result && result.status === "success") {
+          statusBox.textContent = "🌿 Password changed successfully!";
+          statusBox.style.backgroundColor = "#e6fffa";
+          statusBox.style.borderLeft = "4px solid #319795";
+          statusBox.style.color = "#234e52";
+          statusBox.style.display = "block";
+          document.getElementById("change-password-form").reset();
+        } else {
+          statusBox.textContent = (result && result.message) || "Failed to change password. Current password may be incorrect.";
+          statusBox.style.backgroundColor = "#fde8e8";
+          statusBox.style.borderLeft = "4px solid #e53e3e";
+          statusBox.style.color = "#9b2c2c";
+          statusBox.style.display = "block";
+        }
+      } catch (err) {
+        statusBox.textContent = "Network error. Please try again.";
+        statusBox.style.backgroundColor = "#fde8e8";
+        statusBox.style.borderLeft = "4px solid #e53e3e";
+        statusBox.style.color = "#9b2c2c";
+        statusBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Change Password";
+      }
+    }
+
+    // Logout
+    function logoutCustomer() {
+      const refreshToken = localStorage.getItem("velra_customer_refresh_token");
+      if (refreshToken) {
+        fetch(`${API_BASE_URL}/api/v1/customers/auth/logout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refreshToken })
+        }).catch(err => console.error("Logout request failure:", err));
+      }
+
+      localStorage.removeItem("velra_customer_token");
+      localStorage.removeItem("velra_customer_refresh_token");
+      localStorage.removeItem("velra_customer_name");
+      localStorage.removeItem("velra_customer_email");
+      
+      window.location.href = "login.html";
+    }
+
+    // Load initial data
+    window.addEventListener("DOMContentLoaded", () => {
+      loadUserProfile();
+      loadOrderHistory();
+    });
+  </script>
+</body>
+</html>

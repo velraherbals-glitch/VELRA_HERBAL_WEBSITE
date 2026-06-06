@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Invoice | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="Download or print your official Velra Herbal purchase invoice. Contains order summary, billing details, and payment status.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection (hidden on print via CSS) -->
+  <div id="main-header"></div>
+
+  <!-- Page Banner (no-print) -->
+  <section class="section-padding no-print" style="background-color: var(--natural-beige); text-align: center; border-bottom: 1px solid var(--light-earth); margin-bottom: 0; padding: 5rem 0 4rem;">
+    <div class="container">
+      <span class="section-subtitle">Billing Document</span>
+      <h1 class="section-title" style="margin-bottom: 0.5rem;">Tax Invoice</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto;">Your official purchase receipt. Download or print a copy for your records.</p>
+    </div>
+  </section>
+
+  <!-- Invoice Main Content — Hydrated dynamically by script.js -->
+  <section class="section-padding" style="background-color: var(--cream-white); padding-top: 3rem;">
+    <div id="invoice-page-container">
+      <!-- 
+        Loading placeholder — replaced fully by hydrateInvoicePage() on DOMContentLoaded.
+        The hydrator injects both the action buttons (.invoice-actions-wrapper.no-print)
+        and the printable invoice paper (.invoice-paper).
+      -->
+      <div class="container" style="max-width: 850px; padding: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <div style="height: 38px; width: 160px; background-color: var(--light-earth); border-radius: 2px; opacity: 0.5;"></div>
+          <div style="display: flex; gap: 1rem;">
+            <div style="height: 38px; width: 120px; background-color: var(--light-earth); border-radius: 2px; opacity: 0.5;"></div>
+            <div style="height: 38px; width: 150px; background-color: var(--soft-gold); border-radius: 2px; opacity: 0.4;"></div>
+          </div>
+        </div>
+        <div class="invoice-paper" style="min-height: 600px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--natural-beige); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">📄</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; font-family: var(--font-heading);">Loading Invoice...</p>
+          <p style="color: var(--text-muted); font-size: 0.8rem;">Retrieving your order from secure local storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Injection (hidden on print via CSS) -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="Your Velra Herbal order has been successfully placed. View your order details and download your invoice from this page.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Page Hero Banner -->
+  <section class="section-padding" style="background-color: var(--natural-beige); text-align: center; border-bottom: 1px solid var(--light-earth); margin-bottom: 0; padding: 5rem 0 4rem;">
+    <div class="container">
+      <span class="section-subtitle">Order Status</span>
+      <h1 class="section-title" style="margin-bottom: 0.5rem;">Order Confirmation</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto;">Your herbal wellness journey just got an exciting update.</p>
+    </div>
+  </section>
+
+  <!-- Order Confirmation Main Content — Hydrated dynamically by script.js -->
+  <section class="section-padding" style="background-color: var(--cream-white);">
+    <div class="container" id="confirmation-page-container">
+      <!-- Loading placeholder — replaced by hydrateConfirmationPage() on DOMContentLoaded -->
+      <div class="confirmation-card">
+        <div class="confirmation-icon" style="background-color: var(--natural-beige); color: var(--text-muted); animation: none;">⏳</div>
+        <h2 style="font-family: var(--font-heading); color: var(--forest-green); font-size: 1.8rem; font-weight: 500; margin-bottom: 0.75rem;">Loading Order...</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Retrieving your order details from our secure store.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reassurance Trust Strip -->
+  <section style="background-color: var(--forest-green); padding: 3rem 0;" class="no-print">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center;">
+        <div>
+          <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">📦</div>
+          <p style="color: var(--soft-gold); font-family: var(--font-heading); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;">Packing Now</p>
+          <p style="color: rgba(255,255,255,0.65); font-size: 0.8rem;">Your organic packs are being carefully packed at our Tamil Nadu hub.</p>
+        </div>
+        <div>
+          <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">🚚</div>
+          <p style="color: var(--soft-gold); font-family: var(--font-heading); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;">Ships in 1–2 Days</p>
+          <p style="color: rgba(255,255,255,0.65); font-size: 0.8rem;">Tracking information sent via WhatsApp and Email within 24 hours.</p>
+        </div>
+        <div>
+          <div style="font-size: 1.75rem; margin-bottom: 0.5rem;">💚</div>
+          <p style="color: var(--soft-gold); font-family: var(--font-heading); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;">100% Herbal</p>
+          <p style="color: rgba(255,255,255,0.65); font-size: 0.8rem;">All products are freshly sourced and free from synthetic additives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp CTA -->
+  <section style="background-color: var(--natural-beige); padding: 4rem 0;" class="no-print">
+    <div class="container" style="text-align: center;">
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Stay connected with us for wellness tips, new arrivals and exclusive offers.</p>
+      <a href="https://whatsapp.com/channel/0029Vb843MAChq6W31Yk0E1J" target="_blank" rel="noopener" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+        📲 Join Our WhatsApp Channel
+      </a>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

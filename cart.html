@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="View items in your Velra Herbal shopping cart. Adjust packaging quantities, review free shipping status, and proceed to secure payment.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Cart Title Block -->
+  <section class="section-padding" style="background-color: var(--natural-beige); text-align: center; border-bottom: 1px solid var(--light-earth);">
+    <div class="container">
+      <span class="section-subtitle">Your Selections</span>
+      <h1 class="section-title">Shopping Cart</h1>
+    </div>
+  </section>
+
+  <!-- Cart Content Area (Hydrated by script.js) -->
+  <section class="section-padding">
+    <div class="container" id="cart-page-content">
+      <!-- Loading indicator while JS hydrates -->
+      <div style="text-align: center; padding: 4rem 0; color: var(--text-muted);">
+        <p style="font-size: 1.2rem; font-family: var(--font-heading); margin-bottom: 1rem;">Opening your wellness selection...</p>
+        <div style="width: 40px; height: 40px; border: 3px solid var(--light-earth); border-top-color: var(--forest-green); border-radius: 50%; display: inline-block; animation: spin 1s infinite linear;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSS Animation helper for spinner -->
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

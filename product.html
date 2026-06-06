@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="Explore individual packaging ingredients, usage directions, and rich health benefits of Velra Herbal's premium skincare and haircare packs.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="vel.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Single Product Details Hydration Container -->
+  <section class="section-padding" style="background-color: var(--cream-white);">
+    <div id="single-product-container">
+      <!-- Loading indicator while JS hydrates -->
+      <div class="container" style="text-align: center; padding: 6rem 0; color: var(--text-muted);">
+        <p style="font-size: 1.25rem; font-family: var(--font-heading); margin-bottom: 1.5rem;">Curation detailed herbal statistics...</p>
+        <div style="width: 45px; height: 45px; border: 3px solid var(--light-earth); border-top-color: var(--forest-green); border-radius: 50%; display: inline-block; animation: spin 1s infinite linear;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products Carousel -->
+  <section class="section-padding" style="background-color: var(--natural-beige); border-top: 1px solid var(--light-earth); border-bottom: 1px solid var(--light-earth);">
+    <div class="container">
+      <div class="section-title-wrapper text-center">
+        <span class="section-subtitle">Completing Your Ritual</span>
+        <h2 class="section-title">You May Also Like</h2>
+      </div>
+      
+      <!-- Grid populated by related items -->
+      <div class="shop-grid" id="related-products-grid" style="margin-top: 3rem;">
+        <!-- Hydrated dynamically by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Spin Helper Style -->
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Velra Herbal - Guided Herbal Wellness</title>
+  <meta name="description" content="Get in touch with Velra Herbal. Fill in our contact form, connect on Instagram, join our WhatsApp channel, or scan our QR code for direct customer care.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Contact Heading -->
+  <section class="section-padding" style="background-color: var(--natural-beige); text-align: center; border-bottom: 1px solid var(--light-earth);">
+    <div class="container" style="max-width: 800px;">
+      <span class="section-subtitle">Reach Out To Us</span>
+      <h1 class="section-title" style="margin-bottom: 1.5rem;">We'd Love to Hear From You</h1>
+      <p style="font-size: 1.1rem; color: var(--text-dark); line-height: 1.6; font-weight: 300;">
+        Have a question about our Ayurvedic ingredients, order tracking, or looking for skin and hair recommendations? Fill in the form or connect directly with our wellness team!
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Layout -->
+  <section class="section-padding">
+    <div class="container contact-layout">
+      
+      <!-- Left side: Contact form & Social Invites -->
+      <div>
+        <div style="background-color: var(--white); border: 1px solid var(--light-earth); padding: 3rem; box-shadow: var(--shadow-sm); margin-bottom: 3rem;">
+          <h2 style="font-family: var(--font-heading); font-size: 1.75rem; color: var(--forest-green); margin-bottom: 2rem; border-bottom: 1.5px solid var(--soft-gold); padding-bottom: 0.5rem; font-weight: 500;">Send Us A Message</h2>
+          
+          <form id="contact-form" onsubmit="submitContactForm(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="example@mail.com" required>
+              </div>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="contact-phone">Phone Number</label>
+              <input type="tel" id="contact-phone" class="form-input" placeholder="+91 XXXXX XXXXX">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label class="form-label" for="contact-msg">Your Message</label>
+              <textarea id="contact-msg" class="form-input" rows="5" placeholder="How can we help you on your herbal wellness journey?" style="resize: none;" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Social Channels Integrations -->
+        <div class="contact-social-invites">
+          <h3 style="font-family: var(--font-heading); color: var(--forest-green); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Join Our Wellness Communities</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <!-- Instagram card -->
+            <a href="https://www.instagram.com/velra_herbal/" target="_blank" class="invite-card">
+              <div class="invite-left">
+                <span class="invite-icon ig">📸</span>
+                <div>
+                  <span class="invite-title">Follow Instagram</span>
+                  <span class="invite-desc" style="display: block;">@velra_herbal</span>
+                </div>
+              </div>
+              <span style="font-size: 1.2rem;">→</span>
+            </a>
+
+            <!-- WhatsApp channel card -->
+            <a href="https://whatsapp.com/channel/0029Vb843MAChq6W31Yk0E1J" target="_blank" class="invite-card">
+              <div class="invite-left">
+                <span class="invite-icon wa">💬</span>
+                <div>
+                  <span class="invite-title">WhatsApp Channel</span>
+                  <span class="invite-desc" style="display: block;">Daily wellness tips</span>
+                </div>
+              </div>
+              <span style="font-size: 1.2rem;">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Business details & QR code scannable box -->
+      <div>
+        <div class="contact-info-panel" style="margin-bottom: 3rem;">
+          <h2 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--forest-green); border-bottom: 1.5px solid var(--soft-gold); padding-bottom: 0.5rem; margin-bottom: 1rem; font-weight: 500;">Business Details</h2>
+          
+          <div class="contact-info-item">
+            <span class="contact-info-icon">📍</span>
+            <div>
+              <h4 class="contact-info-title">Manufactured & Packed By</h4>
+              <p class="contact-info-desc">Velra Herbals<br>Tamil Nadu, India</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <span class="contact-info-icon">📞</span>
+            <div>
+              <h4 class="contact-info-title">Customer Care Line</h4>
+              <p class="contact-info-desc">+91 6382210927<br><span style="font-size: 0.8rem; color: var(--text-muted);">Mon-Sat, 9AM - 6PM IST</span></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <span class="contact-info-icon">✉️</span>
+            <div>
+              <h4 class="contact-info-title">Official Email Support</h4>
+              <p class="contact-info-desc"><a href="mailto:velraherbals@gmail.com" style="text-decoration: underline;">velraherbals@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <span class="contact-info-icon">🇮🇳</span>
+            <div>
+              <h4 class="contact-info-title">Country of Origin</h4>
+              <p class="contact-info-desc">Made in India</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code detailed display box -->
+        <div class="qr-box">
+          <h3 class="qr-title">Scan to Connect</h3>
+          <p class="qr-desc">Scan our official brand QR code below to immediately join our WhatsApp and Instagram communities on your mobile device!</p>
+          
+          <div class="qr-image-wrapper">
+            <img src="Velra_Herbal_QR.png" alt="Velra Herbal QR Code">
+          </div>
+          
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--forest-green); letter-spacing: 1px; text-transform: uppercase; background-color: var(--natural-beige); padding: 0.4rem 1rem; border-radius: 20px;">Guided Herbal Wellness</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Ayurvedic Beauty & Wellness | Velra Herbal</title>
+  <meta name="description" content="Shop Velra Herbal's official store. Settle into natural skincare face packs and thick haircare powders in premium stand-up matte ziplock pouches.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="velra-logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Dynamic Header Injection -->
+  <div id="main-header"></div>
+
+  <!-- Shop Hero Banner Header -->
+  <section class="section-padding" style="background-color: var(--natural-beige); text-align: center; border-bottom: 1px solid var(--light-earth);">
+    <div class="container" style="max-width: 800px;">
+      <span class="section-subtitle">Official Catalog</span>
+      <h1 class="section-title" style="margin-bottom: 1rem;">Shop Velra Herbal</h1>
+      <p style="font-size: 1.1rem; color: var(--text-dark); line-height: 1.6; font-weight: 300;">
+        Experience premium, pure botanical powders crafted for your skin and hair vitality. Displayed in high-fidelity stand-up pouches to protect natural freshness.
+      </p>
+    </div>
+  </section>
+
+  <!-- Shop Core Grid & Sidebar Layout -->
+  <main class="container section-padding" style="padding-top: 3rem;">
+    <div class="shop-layout">
+      
+      <!-- Sidebar column: filters and search -->
+      <aside class="shop-sidebar">
+        <!-- Search widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-widget-title">Search</h3>
+          <div class="search-widget-form">
+            <input type="text" id="shop-search-input" class="search-widget-input" placeholder="Search products, ingredients...">
+            <button class="search-widget-btn" aria-label="Submit Search">🔍</button>
+          </div>
+        </div>
+
+        <!-- Category lists widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-widget-title">Categories</h3>
+          <ul class="category-list">
+            <li class="category-item"><button class="category-btn active" data-category="all">🌿 All Collections</button></li>
+            <li class="category-item"><button class="category-btn" data-category="face">🧖‍♀️ Face Care</button></li>
+            <li class="category-item"><button class="category-btn" data-category="hair">💆‍♀️ Hair Care</button></li>
+          </ul>
+        </div>
+
+        <!-- Brand Trust Badges in Sidebar -->
+        <div class="sidebar-widget" style="background-color: var(--white); padding: 1.5rem; border: 1.5px solid var(--light-earth); text-align: center;">
+          <h4 style="font-family: var(--font-heading); color: var(--forest-green); font-size: 0.95rem; margin-bottom: 0.75rem;">100% Honest Care</h4>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; line-height: 1.5;">Formulated without added sulfates, artificial fillers, or parabens. Pure Indian herbals.</span>
+        </div>
+      </aside>
+
+      <!-- Main product grid column -->
+      <div>
+        <!-- Top sorting & count info bar -->
+        <div class="shop-bar">
+          <div id="shop-product-count" style="font-weight: 600; color: var(--forest-green);">0 products found</div>
+          <div>
+            <label for="shop-sort-select" style="margin-right: 0.5rem; font-size: 0.8rem; font-weight: 600;">Sort By:</label>
+            <select id="shop-sort-select" class="sort-select">
+              <option value="default">Default Sorting</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Alphabetical: A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products dynamic grid -->
+        <div class="shop-grid" id="shop-products-grid">
+          <!-- Hydrated dynamically by script.js -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- --- HIGH-FIDELITY DYNAMIC QUICK VIEW MODAL OVERLAY --- -->
+  <div class="quickview-overlay" id="qv-overlay-box" onclick="closeQuickView()">
+    <div class="quickview-modal" id="qv-modal-box" onclick="event.stopPropagation()">
+      <button class="qv-close-btn" onclick="closeQuickView()" title="Close Quick View">✕</button>
+      
+      <!-- Left side holds interactive 3D Pouch mockup -->
+      <div class="qv-left">
+        <!-- Hydrated dynamically -->
+      </div>
+      
+      <!-- Right side holds product metadata and buy actions -->
+      <div class="qv-right">
+        <!-- Hydrated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer Injection -->
+  <div id="main-footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

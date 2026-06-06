@@ -1439,7 +1439,9 @@ async function hydrateInvoicePage() {
   }
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/orders/${orderId}`);
+    // Call the dedicated invoice endpoint which returns camelCase fields
+    // matching the render template (orderId, invoiceNo, paymentStatus, etc.)
+    const response = await fetch(`${API_BASE_URL}/api/v1/invoices/${orderId}`);
     const result = await response.json();
 
     if (result.status !== 'success' || !result.data) {
@@ -1447,7 +1449,8 @@ async function hydrateInvoicePage() {
     }
 
     const order = result.data;
-    const orderDate = new Date(order.date).toLocaleDateString('en-IN', {
+    // Use 'date' field from invoice endpoint; fall back to current date if missing
+    const orderDate = new Date(order.date || Date.now()).toLocaleDateString('en-IN', {
       day: '2-digit', month: 'long', year: 'numeric'
     });
 
